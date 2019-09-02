@@ -14,3 +14,25 @@ To install the IB Java client locally
    ```
 
 Now you can add the Clojars Iboga dependency
+
+
+# Developing Iboga
+
+The javac `-parameters` argument is used to generate names used by Iboga from the java api source. If you want to work on developing this part of Iboga you will need to add the following lines to the pom.xml file for the Java api, under `maven-compiler-plugin`'s `<configuration>`:
+```
+<compilerArgument>-parameters</compilerArgument> 
+```
+So that the `maven-compiler-plugin` section is as follows:
+```
+<plugin>
+  <artifactId>maven-compiler-plugin</artifactId>
+  <version>3.7.0</version>
+  <configuration>
+    <source>1.8</source>
+    <target>1.8</target>
+    <includes>com/**</includes>
+    <compilerArgument>-parameters</compilerArgument>
+  </configuration>
+</plugin>
+```
+Now make sure there is no `build` folder of old jars and run `mvn install`.
